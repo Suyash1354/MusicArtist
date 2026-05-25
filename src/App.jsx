@@ -4,7 +4,7 @@ import Home from './pages/Home'
 
 const App = () => {
   return (
-    <div className='min-h-screen bg-[#EEEEEE]'>
+    <div className='min-h-screen bg-[#E5E2DD]'>
       <Navbar/>
       <Home/>
     </div>

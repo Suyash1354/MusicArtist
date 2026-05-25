@@ -14,3 +14,12 @@
   font-family: "LeagueGothic-CondensedRegular";
   src: url(/public/fonts/league-gothic/LeagueGothic-Regular.otf);
 }
+
+@font-face {
+  font-family: "Quatera-Italic";
+  src: url(/public/fonts/Quatera-Italic.ttf);
+}
+
+body{
+  color: #111111;
+}
