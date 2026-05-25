@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "MonumentExtended-Regular";
+  src: url(/public/fonts/MonumentExtended-FreeForPersonalUse/MonumentExtended-Regular.otf);
+}
+
+@font-face {
+  font-family: "NeueMontreal-Regular";
+  src: url(/public/fonts/neue-montreal/NeueMontreal-Medium.otf);
+}
+
+@font-face {
+  font-family: "LeagueGothic-CondensedRegular";
+  src: url(/public/fonts/league-gothic/LeagueGothic-Regular.otf);
+}
