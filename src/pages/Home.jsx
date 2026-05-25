@@ -1,6 +1,36 @@
-import React from "react";
+import React, { useRef } from "react";
+import { gsap } from "gsap";
 
 const Home = () => {
+
+    const cassetRef = useRef(null)
+
+   const handleMouseMove = (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+  
+  const deltaX = (e.clientX - centerX) / rect.width;
+  const deltaY = (e.clientY - centerY) / rect.height;
+
+  gsap.to(cassetRef.current, {
+    x: deltaX * 20,
+    y: deltaY * 20,
+    duration: 0.8,
+    ease: "elastic.out(1, 0.4)",
+  });
+};
+
+const handleMouseLeave = () => {
+  gsap.to(cassetRef.current, {
+    x: 0,
+    y: 0,
+    duration: 1.2,
+    ease: "elastic.out(1, 0.3)",
+  });
+};
+   
+
   return (
     <section className="w-full h-full  p-4 flex flex-col gap-22 lg:mt-16 ">
       <div className="ContainerSectioin flex flex-col gap-12 md:gap-4 ">
@@ -11,6 +41,8 @@ const Home = () => {
           <img
             className=" absolute w-[50vw] h-[80vw] lg:w-[25vw] lg:h-[40vw] rotate-28 lg:rotate-70 top-50 -right-5 lg:top-0 lg:right-50  "
             src="/images/Casset1.png"
+            ref={cassetRef}
+            onMouseMove={handleMouseMove}
             alt=""
             style={{ filter: "drop-shadow(40px 40px 40px rgba(0,0,0,0.50))" }}
           />
@@ -23,7 +55,7 @@ const Home = () => {
       </div>
       <div className="ThirdSection  ">
 
-        <div className=" flex items-center gap-2 font-[NeueMontreal-Regular]">
+        <div className=" flex flex-c items-center gap-2 font-[NeueMontreal-Regular]">
             <h1 className=" uppercase md:text-[2.5vw] lg:text-[1vw]">Listen Now</h1>
             <img className="w-6 h-6" src="/svg/arrow.svg" alt="" />
   
