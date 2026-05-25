@@ -2,7 +2,7 @@ import React from "react";
 
 const Home = () => {
   return (
-    <section className="w-full h-full  p-4 flex flex-col gap-22 ">
+    <section className="w-full h-full  p-4 flex flex-col gap-22 lg:mt-16 ">
       <div className="ContainerSectioin flex flex-col gap-12 md:gap-4 ">
         <div className="FirstSection relative">
           <h1 className=" font-[LeagueGothic-CondensedRegular] text-[50vw] md:text-[35vw] lg:text-[20vw] uppercase leading-[0.8] md:leading-[0.8] lg:leading-none ">
@@ -17,7 +17,7 @@ const Home = () => {
         </div>
         <div className="SecondSection ">
           <h1 className="font-[Quatera-Italic] w-[20vh] md:w-[35vw] md:text-[3.5vw] lg:w-[20vw] lg:text-[1.5vw]">
-            songs for people who disappeared while alive
+            Songs for People who Disappeared while Alive
           </h1>
         </div>
       </div>

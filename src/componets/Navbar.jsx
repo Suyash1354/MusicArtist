@@ -3,7 +3,7 @@ import React from "react";
 export const Navbar = () => {
   return (
     <div>
-      <div className="w-full h-24 md:w-full md:h-30 lg:w-full lg:h-40 font-[NeueMontreal-Regular]">
+      <div className="w-full h-24 md:w-full md:h-30 lg:w-full lg:h-20 font-[NeueMontreal-Regular]">
         <div className="w-full h-full flex justify-between items-center p-4  ">
           <div className="w-full h-full items-center flex gap-4">
             <img
