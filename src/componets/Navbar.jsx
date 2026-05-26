@@ -1,9 +1,10 @@
-import React from "react";
 
-export const Navbar = () => {
+import react, { forwardRef } from "react";
+
+export const Navbar =   forwardRef((props, ref) => {
   return (
     <div>
-      <div className="w-full h-24 md:w-full md:h-30 lg:w-full lg:h-20 font-[NeueMontreal-Regular]">
+      <div ref={ref} className="w-full h-24 md:w-full md:h-30 lg:w-full lg:h-20 font-[NeueMontreal-Regular]">
         <div className="w-full h-full flex justify-between items-center p-4  ">
           <div className="w-full h-full items-center flex gap-4">
             <img
@@ -34,4 +35,4 @@ export const Navbar = () => {
       </div>
     </div>
   );
-};
+});
