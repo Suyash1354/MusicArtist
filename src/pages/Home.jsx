@@ -103,7 +103,7 @@ const Home = ({ navbarRef }) => {
             </h1>
           </div>
           <img
-            className=" absolute w-[50vw] h-[80vw] lg:w-[25vw] lg:h-[40vw] rotate-28 lg:rotate-70 top-50 -right-5 lg:top-0 lg:right-50  "
+            className=" absolute  w-[50vw] h-[80vw] lg:w-[25vw] lg:h-[40vw] rotate-28 lg:rotate-70 top-50 -right-5 lg:top-0 lg:right-50  "
             src="/images/Casset1.png"
             ref={cassetRef}
             onMouseMove={handleMouseMove}

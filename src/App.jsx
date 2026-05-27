@@ -2,7 +2,8 @@ import React, { useRef } from 'react'
 import { Navbar } from './componets/Navbar'
 import Home from './pages/Home'
 import Albums from './pages/Albums'
-import Speical from './pages/Speical'
+import Latest from './pages/Latest'
+
 
 const App = () => {
   const navbarRef = useRef(null);
@@ -10,11 +11,11 @@ const App = () => {
   
 
   return (
-    <div className='min-h-screen bg-[#E5E2DD] '>
+    <div className='min-h-screen bg-[#E5E2DD] overflow-hidden '>
       <Navbar ref={navbarRef}/>
       <Home navbarRef={navbarRef}/>
       <Albums/>
-      <Speical/>
+     <Latest/>
     </div>
   )
 }

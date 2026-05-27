@@ -113,6 +113,9 @@ const Albums = () => {
   return (
     <section>
       <div className="w-full h-screen relative overflow-hidden ">
+
+        
+        
         <div className="flex justify-center p-20">
           <h1 className="font-[LeagueGothic-CondensedRegular] text-[6vw]">
             RECOVERED MEMORIES
@@ -142,7 +145,7 @@ const Albums = () => {
                 className=" absolute"
                 key={index}
               >
-                <div className="w-[320px] bg-[#201D1D] rounded-lg overflow-hidden ring-1 ring-white/10 ring-inset px-1.5 py-1.5 border-t border-white/10">
+                <div className="w-[320px] bg-[#252525] rounded-lg overflow-hidden ring-1 ring-white/10 ring-inset px-1.5 py-1.5 border-t border-white/10">
                   <div className="w-full bg-[#2a2a2a] flex items-center justify-center">
                     <video
                       className="w-full h-[200px] rounded-lg object-cover"

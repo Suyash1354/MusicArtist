@@ -134,7 +134,7 @@ const Albums = () => {
             const angle = (index - middleCard) * 22;
 
             return (
-              <div
+              <d    iv
                 key={index}
                 style={{
                   transformOrigin: "50% 130vh",

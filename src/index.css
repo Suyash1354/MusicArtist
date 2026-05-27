@@ -20,6 +20,11 @@
   src: url(/public/fonts/Quatera-Italic.ttf);
 }
 
+@font-face {
+  font-family: "PumpkinCustard";
+  src: url(/public/fonts/PumpkinCustard-WyjE9.woff);
+}
+
 body{
   color: #0C0C0C ;
 }
