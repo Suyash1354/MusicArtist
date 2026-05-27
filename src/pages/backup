@@ -1,1 +1,173 @@
-   
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import React, { useRef } from "react";
+import { Draggable } from "gsap/Draggable";
+gsap.registerPlugin(Draggable);
+
+const Albums = () => {
+  const albums = [
+    {
+      name: "Noir Youth",
+      video: "https://www.w3schools.com/html/mov_bbb.mp4",
+    },
+    {
+      name: "Midnight Echo",
+      video:
+        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    },
+    {
+      name: "Lost Memory",
+      video: "https://www.w3schools.com/html/movie.mp4",
+    },
+    {
+      name: "Velvet Void",
+      video:
+        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    },
+    {
+      name: "Silent Waves",
+      video: "https://www.w3schools.com/html/mov_bbb.mp4",
+    },
+    {
+      name: "Ghost Signal",
+      video: "https://www.w3schools.com/html/movie.mp4",
+    },
+    {
+      name: "Afterlight",
+      video:
+        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    },
+    {
+      name: "Dead Summer",
+      video: "https://www.w3schools.com/html/mov_bbb.mp4",
+    },
+    {
+      name: "Fading Polaroid",
+      video: "https://www.w3schools.com/html/movie.mp4",
+    },
+    {
+      name: "Neon Funeral",
+      video:
+        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    },
+    {
+      name: "Empty Hallways",
+      video: "https://www.w3schools.com/html/mov_bbb.mp4",
+    },
+    {
+      name: "Winter Static",
+      video:
+        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    },
+    {
+      name: "Fading Polaroid",
+      video: "https://www.w3schools.com/html/movie.mp4",
+    },
+    {
+      name: "Neon Funeral",
+      video:
+        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    },
+    {
+      name: "Empty Hallways",
+      video: "https://www.w3schools.com/html/mov_bbb.mp4",
+    },
+    {
+      name: "Winter Static",
+      video:
+        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    },
+  ];
+
+  const wheelRef = useRef(null);
+  const motorRef = useRef(null);
+
+  useGSAP(() => {
+    const startMotor = () => {
+      motorRef.current = gsap.to(wheelRef.current, {
+        rotation: 360, // Spin a full 360 degrees
+        duration: 60, // Take 20 seconds to do one full spin (nice and slow)
+        repeat: -1, // -1 means "repeat infinitely"
+        ease: "none", // "none" means keep a constant speed (don't speed up or slow down)
+      });
+    };
+
+    startMotor();
+
+    Draggable.create(wheelRef.current, {
+      type: "rotation",
+
+      onPress: () => {
+        motorRef.current.kill();
+      },
+
+      onRelease: () => {
+        startMotor();
+      },
+    });
+
+    return () => {
+      if (motorRef) {
+        motorRef.current.kill();
+      }
+    };
+  });
+
+  return (
+    <section>
+      <div className="w-full h-screen overflow-hidden ">
+        <div className="flex justify-center p-20">
+          <h1 className="font-[LeagueGothic-CondensedRegular] text-[6vw]">
+            RECOVERED MEMORIES
+          </h1>
+        </div>
+
+        {/* Horizontal scroll container */}
+        <div
+          className="w-full flex justify-center relative mt-20"
+          ref={wheelRef}
+          style={{ transformOrigin: "50% 130vh" }}
+        >
+          {albums.map((items, index) => {
+            const middleCard = (albums.length - 1) / 2;
+
+            const angle = (index - middleCard) * 22;
+
+            return (
+              <div
+                key={index}
+                style={{
+                  transformOrigin: "50% 130vh",
+                  transform: `rotate(${angle}deg)`,
+                }}
+                className=" absolute top-0 h-fit "
+              >
+                <div className="w-[320px] bg-[#201D1D] rounded-lg overflow-hidden ring-1 ring-white/10 ring-inset px-1.5 py-1.5 border-t border-white/10">
+                  <div className="w-full bg-[#2a2a2a] flex items-center justify-center">
+                    <video
+                      className="w-full h-[200px] rounded-lg object-cover"
+                      autoPlay
+                      muted
+                      loop
+                      src={items.video}
+                    />
+                  </div>
+
+                  <div className="px-4 py-3.5">
+                    <p className="text-[#aaa] text-xs mb-0.5">React + GSAP</p>
+
+                    <p className="text-white text-[15px] font-medium">
+                      {items.name}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Albums;
