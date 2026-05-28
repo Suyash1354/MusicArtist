@@ -2,77 +2,105 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import React, { useRef } from "react";
 import { Draggable } from "gsap/all";
-import { InertiaPlugin } from "gsap/InertiaPlugin"; // Premium plugin
+import { InertiaPlugin } from "gsap/InertiaPlugin";
 
 gsap.registerPlugin(Draggable, InertiaPlugin);
+
 const Albums = () => {
+  // -------------------------
+  // IMAGE DATA
+  // -------------------------
+
   const albums = [
-    { name: "Noir Youth", video: "https://www.w3schools.com/html/mov_bbb.mp4" },
-    {
-      name: "Midnight Echo",
-      video:
-        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-    },
-    { name: "Lost Memory", video: "https://www.w3schools.com/html/movie.mp4" },
-    {
-      name: "Velvet Void",
-      video:
-        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-    },
-    {
-      name: "Silent Waves",
-      video: "https://www.w3schools.com/html/mov_bbb.mp4",
-    },
-    { name: "Ghost Signal", video: "https://www.w3schools.com/html/movie.mp4" },
-    {
-      name: "Afterlight",
-      video:
-        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-    },
-    {
-      name: "Dead Summer",
-      video: "https://www.w3schools.com/html/mov_bbb.mp4",
-    },
-    {
-      name: "Fading Polaroid",
-      video: "https://www.w3schools.com/html/movie.mp4",
-    },
-    {
-      name: "Neon Funeral",
-      video:
-        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-    },
-    {
-      name: "Empty Hallways",
-      video: "https://www.w3schools.com/html/mov_bbb.mp4",
-    },
-    {
-      name: "Winter Static",
-      video:
-        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-    },
-    {
-      name: "Dead Summer",
-      video: "https://www.w3schools.com/html/mov_bbb.mp4",
-    },
-    {
-      name: "Fading Polaroid",
-      video: "https://www.w3schools.com/html/movie.mp4",
-    },
-    {
-      name: "Neon Funeral",
-      video:
-        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-    },
-    {
-      name: "Neon Funeral",
-      video:
-        "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-    },
-  ];
+  {
+    name: "Broken Angels",
+    image: "https://img.youtube.com/vi/vdewKpcJUiY/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=vdewKpcJUiY",
+  },
+  {
+    name: "I See a Perfect Girl",
+    image: "https://img.youtube.com/vi/TgZQGKJDO84/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=TgZQGKJDO84",
+  },
+  {
+    name: "Eclipse",
+    image: "https://img.youtube.com/vi/uh4sEx7M9CA/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=uh4sEx7M9CA",
+  },
+  {
+    name: "You Are My Obsession",
+    image: "https://img.youtube.com/vi/EocCoQ8qlJc/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=EocCoQ8qlJc",
+  },
+  {
+    name: "I Am Unbreakable",
+    image: "https://img.youtube.com/vi/CVypTr3VmIQ/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=CVypTr3VmIQ",
+  },
+  {
+    name: "Like a Doll",
+    image: "https://img.youtube.com/vi/caim7oMuIm4/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=caim7oMuIm4",
+  },
+  {
+    name: "Last Call",
+    image: "https://img.youtube.com/vi/QgtC6tqX5Xo/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=QgtC6tqX5Xo",
+  },
+  {
+    name: "Melancholy",
+    image: "https://img.youtube.com/vi/Kl759qEFLbs/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=Kl759qEFLbs",
+  },
+
+  // copied first 8 again
+
+  {
+    name: "Broken Angels",
+    image: "https://img.youtube.com/vi/vdewKpcJUiY/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=vdewKpcJUiY",
+  },
+  {
+    name: "I See a Perfect Girl",
+    image: "https://img.youtube.com/vi/TgZQGKJDO84/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=TgZQGKJDO84",
+  },
+  {
+    name: "Eclipse",
+    image: "https://img.youtube.com/vi/uh4sEx7M9CA/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=uh4sEx7M9CA",
+  },
+  {
+    name: "You Are My Obsession",
+    image: "https://img.youtube.com/vi/EocCoQ8qlJc/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=EocCoQ8qlJc",
+  },
+  {
+    name: "I Am Unbreakable",
+    image: "https://img.youtube.com/vi/CVypTr3VmIQ/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=CVypTr3VmIQ",
+  },
+  {
+    name: "Like a Doll",
+    image: "https://img.youtube.com/vi/caim7oMuIm4/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=caim7oMuIm4",
+  },
+  {
+    name: "Last Call",
+    image: "https://img.youtube.com/vi/QgtC6tqX5Xo/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=QgtC6tqX5Xo",
+  },
+  {
+    name: "Melancholy",
+    image: "https://img.youtube.com/vi/Kl759qEFLbs/sddefault.jpg",
+    youtubeLink: "https://www.youtube.com/watch?v=Kl759qEFLbs",
+  },
+];
 
   const wheelRef = useRef(null);
   const motorRef = useRef(null);
+  // add this ref at the top of your component
+const isDragging = useRef(false);
 
   useGSAP(() => {
     const startMotor = () => {
@@ -86,43 +114,43 @@ const Albums = () => {
 
     startMotor();
 
-    Draggable.create(wheelRef.current, {
-      type: "rotation",
-      inertia:true,
+   Draggable.create(wheelRef.current, {
+  type: "rotation",
+  inertia: true,
 
-      onPress:()=>{
-        if(motorRef.current) motorRef.current.kill()
-        
-      },
+  onDragStart: () => {                        // ← kill motor only when drag starts
+    isDragging.current = true;
+    if (motorRef.current) motorRef.current.kill();
+  },
 
-      onThrowComplete: () => {
-        // we could use onRelease here but it copletely stop current animation when next animation trigger
-        startMotor();
-      },
+  onPress: () => {
+    isDragging.current = false;               // ← reset, don't kill motor yet
+  },
 
-    });
+  onThrowComplete: () => {
+    isDragging.current = false;
+    startMotor();
+  },
+});
 
     return () => {
-      if (motorRef) {
+      if (motorRef.current) {
         motorRef.current.kill();
       }
     };
-    
   });
 
   return (
     <section>
-      <div className="w-full h-screen relative overflow-hidden ">
-
-        
-        
+      <div className="w-full h-screen relative overflow-hidden">
+        {/* Heading */}
         <div className="flex justify-center p-20">
-          <h1 className="font-[LeagueGothic-CondensedRegular] text-[6vw]">
+          <h1 className="font-[LeagueGothic-CondensedRegular] text-[9vw] lg:text-[6vw]">
             RECOVERED MEMORIES
           </h1>
         </div>
 
-        {/* The Wrapper */}
+        {/* Wheel */}
         <div
           ref={wheelRef}
           style={{ transformOrigin: "50% 130vh" }}
@@ -133,31 +161,32 @@ const Albums = () => {
 
             const angle = (index - middleCard) * 22;
 
-            {
-              /* The Card */
-            }
             return (
-              <div
-                style={{
-                  transformOrigin: "50% 130vh",
-                  transform: `rotate(${angle}deg)`,
-                }}
-                className=" absolute"
-                key={index}
-              >
+             <div
+  key={index}
+  style={{
+    transformOrigin: "50% 130vh",
+    transform: `rotate(${angle}deg)`,
+  }}
+  className="absolute"
+  onClick={() => window.open(items.youtubeLink, "_blank")}  // ← add this
+>
+                {/* Card */}
                 <div className="w-[320px] bg-[#252525] rounded-lg overflow-hidden ring-1 ring-white/10 ring-inset px-1.5 py-1.5 border-t border-white/10">
-                  <div className="w-full bg-[#2a2a2a] flex items-center justify-center">
-                    <video
-                      className="w-full h-[200px] rounded-lg object-cover"
-                      autoPlay
-                      muted
-                      loop
-                      src={items.video}
+                  
+                  {/* Image */}
+                  <div className="w-full bg-[#2a2a2a] flex items-center justify-center overflow-hidden rounded-lg">
+                    <img
+                      src={items.image}
+                      alt={items.name}
+                      className="w-full h-[200px] object-cover"
                     />
                   </div>
 
+                  {/* Content */}
                   <div className="px-4 py-3.5">
-                    <p className="text-[#aaa] text-xs mb-0.5">React + GSAP</p>
+                    
+
                     <p className="text-white text-[15px] font-medium">
                       {items.name}
                     </p>

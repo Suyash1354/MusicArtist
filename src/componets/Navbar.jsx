@@ -1,11 +1,42 @@
+import gsap from "gsap";
+import React from "react";
 
-import react, { forwardRef } from "react";
+export const Navbar = ({ refs }) => {
+  const runAnimation = (e) => {
+    gsap.to(e.currentTarget, {
+      scale: 1.1,
+      color:"#ED0C32",
+      duration: 0.3,
+      ease: "back.out(1.7)",
+    });
+  };
 
-export const Navbar =   forwardRef((props, ref) => {
+  const stopAnimation = (e) => {
+    gsap.to(e.currentTarget, {
+      scale: 1,
+      color:"#FFFFFF",
+      duration: 0.3,
+      ease: "back.out(1.7)",
+    });
+  };
+
+  const scrollToSection = (ref) => {
+    ref.current?.scrollIntoView({
+      behavior: "smooth",
+    });
+  };
+
+  const navItems = [
+    { name: "Home", ref: refs.homeRef },
+    { name: "Music", ref: refs.albumsRef },
+    { name: "Trailer", ref: refs.latestRef },
+    { name: "Special", ref: refs.popularRef },
+  ];
+
   return (
     <div>
-      <div ref={ref} className="w-full h-24 md:w-full md:h-30 lg:w-full lg:h-20 font-[NeueMontreal-Regular]">
-        <div className="w-full h-full flex justify-between items-center p-4  ">
+      <div className="w-full h-24 md:h-30 lg:h-20 font-[NeueMontreal-Regular]">
+        <div className="w-full h-full flex justify-between items-center p-4">
           <div className="w-full h-full items-center flex gap-4">
             <img
               src="/svg/symbol.svg"
@@ -14,25 +45,24 @@ export const Navbar =   forwardRef((props, ref) => {
             />
 
             <h4 className="text-[2.8vw] md:text-[2.2vw] lg:text-[1vw]">
-              DARK AMBIENT / EXPERIMENTAL
+              DARKWAVE / POST-PUNK
             </h4>
           </div>
-          <div className="lg:hidden">
-            <img
-              src="/svg/menu.svg"
-              alt=""
-              className="w-10 h-10 md:w-14 md:h-14 lg:w-18 lg:h-18"
-            />
-          </div>
 
-          <div className="hidden lg:flex gap-8 text-[1vw]">
-          <h1>HOME</h1>
-          <h1>MUSIC</h1>
-          <h1>VIDEOS</h1>
-          <h1>ABOUT</h1>
-        </div>
+          <div className="hidden uppercase cursor-pointer lg:flex gap-8 text-[1vw] ">
+            {navItems.map((item, index) => (
+              <h1
+                key={index}
+                onClick={() => scrollToSection(item.ref)}
+                onMouseEnter={runAnimation}
+                onMouseLeave={stopAnimation}
+              >
+                {item.name}
+              </h1>
+            ))}
+          </div>
         </div>
       </div>
     </div>
   );
-});
+};

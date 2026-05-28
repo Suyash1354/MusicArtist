@@ -26,5 +26,9 @@
 }
 
 body{
-  color: #0C0C0C ;
+  color: #FFFFFF ;
+}
+
+::selection{
+  color: #ED0C32;
 }
