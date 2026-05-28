@@ -74,6 +74,7 @@ const Home = ({ startAnimation }) => {
         rotate: 180,
         duration: 1.5,
         ease: "circ.out",
+        force3D: true,
       },
       ">"
     );
