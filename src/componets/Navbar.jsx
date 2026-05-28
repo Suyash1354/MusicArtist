@@ -38,13 +38,9 @@ export const Navbar = ({ refs }) => {
       <div className="w-full h-24 md:h-30 lg:h-20 font-[NeueMontreal-Regular]">
         <div className="w-full h-full flex justify-between items-center p-4">
           <div className="w-full h-full items-center flex gap-4">
-            <img
-              src="/svg/symbol.svg"
-              alt="Logo"
-              className="w-6 h-6 md:w-10 md:h-10 lg:w-8 lg:h-8"
-            />
 
-            <h4 className="text-[2.8vw] md:text-[2.2vw] lg:text-[1vw]">
+
+            <h4 className="text-[2.8vw] md:text-[2.2vw] lg:text-[1vw] pl-4">
               DARKWAVE / POST-PUNK
             </h4>
           </div>

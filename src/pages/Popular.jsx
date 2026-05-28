@@ -8,16 +8,12 @@ import useWaterRipple from "../useWaterRipple";
 gsap.registerPlugin(Draggable, InertiaPlugin);
 
 const Popular = () => {
-  // -----------------------------
-  // CD Rotation
-  // -----------------------------
+
 
   const cdRef = useRef(null);
   const motor = useRef(null);
 
-  // -----------------------------
-  // WebGL Ripple
-  // -----------------------------
+
 
   const canvasRef = useRef(null);
   const imageRef = useRef(null);
@@ -27,9 +23,7 @@ const Popular = () => {
     onMouseLeave,
   } = useWaterRipple(canvasRef, imageRef);
 
-  // -----------------------------
-  // GSAP
-  // -----------------------------
+
 
   useGSAP(() => {
     const startRotation = () => {
@@ -67,16 +61,14 @@ const Popular = () => {
       <div className="w-full h-screen">
         <div className="Container h-screen flex flex-col md:flex-col lg:flex-row">
 
-          {/* ========================================= */}
-          {/* LEFT */}
-          {/* ========================================= */}
+
 
           <div className="LEFT w-full h-[60%] md:h-[60%] lg:w-[40%] lg:h-screen">
             <div className="w-full h-full flex justify-center items-center lg:p-8">
 
               <div className="TEXT-IMG-CONT uppercase w-full h-[80%] bg-[#201D1D] flex flex-col justify-between text-white rounded-[1vw]">
 
-                {/* TEXT */}
+       
                 <div className="TEXT-CONTAINER pl-4 md:pl-6 lg:pl-12">
                   <h1 className="font-[LeagueGothic-CondensedRegular] text-[8vw] lg:text-[4vw]">
                     Fan favourite
@@ -87,7 +79,7 @@ const Popular = () => {
                   </h2>
                 </div>
 
-                {/* CD */}
+      
                 <div className="Image flex justify-center">
                   <img
                     ref={cdRef}
@@ -98,7 +90,6 @@ const Popular = () => {
                   />
                 </div>
 
-                {/* CLICK TEXT */}
                 <div className="relative">
                   <h2 className="absolute font-[PumpkinCustard] text-[6vw] md:text-[4vw] lg:text-[2vw] bottom-2 right-4 lg:right-8 text-[#ED0C32]">
                     Rotate
@@ -109,9 +100,7 @@ const Popular = () => {
             </div>
           </div>
 
-          {/* ========================================= */}
-          {/* RIGHT */}
-          {/* ========================================= */}
+      
 
           <div className="RIGHT w-full h-[40%] md:h-[40%] lg:w-[60%] lg:h-screen flex lg:justify-center lg:items-center">
 
@@ -128,8 +117,7 @@ const Popular = () => {
                  Find your own memories inside it.
                 </h2>
 
-                {/* Hidden Image for Texture */}
-                {/* Hidden Image for Texture — never remove display:none */}
+            
 <img
   ref={imageRef}
   src="/images/Cover1.png"
@@ -138,7 +126,6 @@ const Popular = () => {
   style={{ display: "none" }}
 />
 
-{/* WebGL Ripple Canvas */}
 <div
   className="relative lg:w-[28vw] w-[70vw] md:w-[40vw] mt-6"
   style={{ cursor: "pointer" }}

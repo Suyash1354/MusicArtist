@@ -53,8 +53,6 @@ const Albums = () => {
     youtubeLink: "https://www.youtube.com/watch?v=Kl759qEFLbs",
   },
 
-  // copied first 8 again
-
   {
     name: "Broken Angels",
     image: "https://img.youtube.com/vi/vdewKpcJUiY/sddefault.jpg",
@@ -118,13 +116,13 @@ const isDragging = useRef(false);
   type: "rotation",
   inertia: true,
 
-  onDragStart: () => {                        // ← kill motor only when drag starts
+  onDragStart: () => {                        
     isDragging.current = true;
     if (motorRef.current) motorRef.current.kill();
   },
 
   onPress: () => {
-    isDragging.current = false;               // ← reset, don't kill motor yet
+    isDragging.current = false;               
   },
 
   onThrowComplete: () => {
@@ -169,7 +167,7 @@ const isDragging = useRef(false);
     transform: `rotate(${angle}deg)`,
   }}
   className="absolute"
-  onClick={() => window.open(items.youtubeLink, "_blank")}  // ← add this
+  onClick={() => window.open(items.youtubeLink, "_blank")}  
 >
                 {/* Card */}
                 <div className="w-[320px] bg-[#252525] rounded-lg overflow-hidden ring-1 ring-white/10 ring-inset px-1.5 py-1.5 border-t border-white/10">
